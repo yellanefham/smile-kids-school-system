@@ -1469,73 +1469,6 @@
     }
   },
   {
-    "id": "SK-G2-AR-006",
-    "grade": 2,
-    "gradeNameAr": "الصف الثاني الابتدائي",
-    "gradeNameEn": "Grade 2",
-    "track": "arabic",
-    "trackNameAr": "عربي (حساب)",
-    "trackNameEn": "Arabic Track",
-    "nameAr": "لين مهند خضرو",
-    "nameEn": "Leen Mohannad Khidro",
-    "gender": "female",
-    "sampleScores": {
-      "month1": 19.5,
-      "month2": 20,
-      "midterm": 29.5,
-      "final": 30,
-      "attendance": 99
-    },
-    "attendanceRecords": {},
-    "attendanceNotes": {},
-    "termsScores": {
-      "t1_m1": 19.5,
-      "t1_m2": 20,
-      "t1_exam": 29.5,
-      "t1_total": 98,
-      "t2_m1": 20,
-      "t2_m2": 20,
-      "t2_exam": 30,
-      "t2_total": 98,
-      "annual_total": 98
-    },
-    "phone": "",
-    "notes": "",
-    "subjectScores": {
-      "arabic": {
-        "subjectId": "arabic",
-        "teacherNameAr": "مس / أسماء",
-        "scores": {
-          "t1_m1": {
-            "score": 20,
-            "maxScore": 30,
-            "isRecorded": true,
-            "updatedAt": "2026-10-04T19:13:45.273Z"
-          },
-          "t1_m2": {
-            "score": 0,
-            "maxScore": 20,
-            "isRecorded": true,
-            "updatedAt": "2026-10-04T19:13:45.273Z"
-          },
-          "t1_tasks": {
-            "score": 0,
-            "maxScore": 20,
-            "isRecorded": true,
-            "updatedAt": "2026-10-04T19:13:45.273Z"
-          },
-          "t1_exam": {
-            "score": 0,
-            "maxScore": 50,
-            "isRecorded": true,
-            "updatedAt": "2026-10-04T19:13:45.273Z"
-          }
-        },
-        "m1": 20
-      }
-    }
-  },
-  {
     "id": "SK-G2-AR-007",
     "grade": 2,
     "gradeNameAr": "الصف الثاني الابتدائي",
@@ -4351,39 +4284,6 @@
       "t2_exam": 30,
       "t2_total": 98,
       "annual_total": 98
-    },
-    "subjectScores": {}
-  },
-  {
-    "id": "SK-G5-AR-003",
-    "grade": 5,
-    "gradeNameAr": "الصف الخامس الابتدائي",
-    "gradeNameEn": "Grade 5",
-    "track": "arabic",
-    "trackNameAr": "عربي (حساب)",
-    "trackNameEn": "Arabic Track",
-    "nameAr": "جودى مهند خضرو",
-    "nameEn": "Judi Mohannad Khidro",
-    "gender": "female",
-    "sampleScores": {
-      "month1": 19.5,
-      "month2": 20,
-      "midterm": 29.5,
-      "final": 30,
-      "attendance": 99
-    },
-    "attendanceRecords": {},
-    "attendanceNotes": {},
-    "termsScores": {
-      "t1_m1": 20,
-      "t1_m2": 20,
-      "t1_exam": 30,
-      "t1_total": 100,
-      "t2_m1": 20,
-      "t2_m2": 20,
-      "t2_exam": 30,
-      "t2_total": 100,
-      "annual_total": 100
     },
     "subjectScores": {}
   },

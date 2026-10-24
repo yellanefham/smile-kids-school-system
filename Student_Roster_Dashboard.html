@@ -2964,12 +2964,12 @@
     // [CRITICAL SANITIZER] Immediate purge of deleted student SK-G2-LN-013 & auto-update student names from localStorage before any DB init
     (function purgeDeletedStudentStorage() {
       try {
-        const BLACKLIST_IDS = ['SK-G2-LN-013', 'SK-G3-AR-001', 'SK-G9-AR-003'];
+        const BLACKLIST_IDS = ['SK-G2-LN-013', 'SK-G3-AR-001', 'SK-G9-AR-003', 'SK-G2-AR-006', 'SK-G5-AR-003'];
         try {
           const storedDels = JSON.parse(localStorage.getItem('smile_kids_deleted_student_ids_v1') || '[]');
           if (Array.isArray(storedDels)) storedDels.forEach(id => { if (!BLACKLIST_IDS.includes(id)) BLACKLIST_IDS.push(id); });
         } catch(e) {}
-        const BLACKLIST_NAMES = ['ليان محمد أمين', 'إسلام أحمد إسماعيل', 'محمد عبد الله النقاش', 'محمد عبدالله النقاش'];
+        const BLACKLIST_NAMES = ['ليان محمد أمين', 'إسلام أحمد إسماعيل', 'محمد عبد الله النقاش', 'محمد عبدالله النقاش', 'لين مهند خضرو', 'جودى مهند خضرو', 'جود مهند خضرو'];
         const KEYS = ['SMILE_KIDS_MASTER_DATABASE_2026_V7', 'SMILE_KIDS_MASTER_DATABASE_2026_V7', 'SMILE_KIDS_MASTER_DATABASE_2026', 'smile_kids_students', 'smilekids_school_v6', 'smile_kids_students_v7_custom'];
         KEYS.forEach(function(k) {
           const raw = localStorage.getItem(k);
@@ -2997,6 +2997,7 @@
                 const cleaned = arr.filter(function(s) {
                   if (BLACKLIST_IDS.includes(s.id)) return false;
                   if (BLACKLIST_NAMES.includes((s.nameAr || '').trim())) return false;
+                  if (s.nameAr && s.nameAr.includes('خضرو')) return false;
                   if (s.nameAr && s.nameAr.includes('النقاش') && s.nameAr.includes('محمد')) return false;
                   return true;
                 });
@@ -6042,105 +6043,6 @@
     "subjectScores.arabic.scores.t1_sep": 25,
     "_updatedAt": "2026-10-10T08:25:16.314Z",
     "_lastModified": 1791657479549
-  },
-  {
-    "id": "SK-G2-AR-006",
-    "grade": 2,
-    "gradeNameAr": "الصف 2",
-    "gradeNameEn": "Grade 2",
-    "track": "arabic",
-    "trackNameAr": "عربي (حساب)",
-    "trackNameEn": "Arabic Track",
-    "nameAr": "لين مهند خضرو",
-    "nameEn": "Leen Mohannad Khidro",
-    "gender": "female",
-    "sampleScores": {},
-    "attendanceRecords": {},
-    "attendanceNotes": {},
-    "termsScores": {
-      "t2_total": 98,
-      "t1_total": 98,
-      "annual_total": 98,
-      "t1_tasks": null,
-      "t2_tasks": null,
-      "t2_m1": 20,
-      "t2_m2": 20,
-      "t1_m2": 20,
-      "t2_exam": 30,
-      "t1_m1": 19.5,
-      "t1_exam": 29.5,
-      "t1_sep": 52,
-      "t1_sep_pct": 86.67,
-      "t1_sep_max": 60
-    },
-    "phone": "",
-    "notes": "",
-    "subjectScores": {
-      "term": {
-        "scores": {
-          "general": null
-        }
-      },
-      "arabic": {
-        "sep": 23,
-        "subjectId": "arabic",
-        "teacherNameAr": "مس / أسماء",
-        "scores": {
-          "t1_m2": {
-            "maxScore": 20,
-            "updatedAt": "2026-10-09T21:08:43.382Z",
-            "isRecorded": true,
-            "score": 0
-          },
-          "t1_sep": {
-            "recordedAt": "2026-10-10T08:25:23.103Z",
-            "maxScore": 30,
-            "isRecorded": true,
-            "updatedAt": "2026-10-10T08:25:23.128Z",
-            "score": 23
-          },
-          "t1_m1": {
-            "updatedAt": "2026-10-09T21:08:43.382Z",
-            "maxScore": 20,
-            "isRecorded": true,
-            "score": 0
-          },
-          "t1_exam": {
-            "updatedAt": "2026-10-09T21:08:43.382Z",
-            "score": 0,
-            "isRecorded": true,
-            "maxScore": 30
-          },
-          "t1_tasks": {
-            "score": 0,
-            "maxScore": 20,
-            "updatedAt": "2026-10-09T21:08:43.382Z",
-            "isRecorded": true
-          }
-        },
-        "m1": 20
-      },
-      "math": {
-        "subjectId": "math",
-        "teacherNameAr": "مس / نبيلة",
-        "scores": {
-          "t1_sep": {
-            "isRecorded": true,
-            "maxScore": 30,
-            "recordedAt": "2026-10-11T17:41:45.770Z",
-            "score": 29
-          }
-        },
-        "sep": 29
-      }
-    },
-    "pin": "6796",
-    "password": "6796",
-    "subjectScores.arabic.scores.t1_sep": 23,
-    "_migratedAt": "2026-10-10T18:37:59.549Z",
-    "_lastModified": 1791657479549,
-    "_updatedAt": "2026-10-10T08:25:23.129Z",
-    "enrollmentStatus": "suspended"
   },
   {
     "id": "SK-G2-AR-007",
@@ -13820,68 +13722,6 @@
     "_lastModified": 1791657479559,
     "subjectScores.english_ol.scores.t1_sep": 29,
     "subjectScores.science.scores.t1_sep": 50
-  },
-  {
-    "id": "SK-G5-AR-003",
-    "grade": 5,
-    "gradeNameAr": "الصف 5",
-    "gradeNameEn": "Grade 5",
-    "track": "arabic",
-    "trackNameAr": "عربي (حساب)",
-    "trackNameEn": "Arabic Track",
-    "nameAr": "جودى مهند خضرو",
-    "nameEn": "Judi Mohannad Khidro",
-    "gender": "female",
-    "sampleScores": {},
-    "attendanceRecords": {},
-    "attendanceNotes": {},
-    "termsScores": {
-      "t1_exam": 30,
-      "t2_exam": 30,
-      "t2_tasks": null,
-      "t1_tasks": null,
-      "t2_total": 100,
-      "t2_m1": 20,
-      "t1_m2": 20,
-      "t2_m2": 20,
-      "t1_m1": 20,
-      "t1_total": 100,
-      "annual_total": 100,
-      "t1_sep": 30,
-      "t1_sep_pct": 100,
-      "t1_sep_max": 30
-    },
-    "subjectScores": {
-      "term": {
-        "scores": {
-          "general": null
-        }
-      },
-      "arabic": {
-        "sep": 0,
-        "scores": {},
-        "subjectId": "arabic",
-        "teacherNameAr": "مس / أسماء"
-      },
-      "math": {
-        "subjectId": "math",
-        "teacherNameAr": "مس / نبيلة",
-        "scores": {
-          "t1_sep": {
-            "isRecorded": true,
-            "maxScore": 30,
-            "recordedAt": "2026-10-11T16:36:28.220Z",
-            "score": 30
-          }
-        },
-        "sep": 30
-      }
-    },
-    "pin": "9245",
-    "password": "9245",
-    "_migratedAt": "2026-10-10T18:37:59.559Z",
-    "_updatedAt": "2026-10-09T18:06:03.851Z",
-    "_lastModified": 1791657479559
   },
   {
     "id": "SK-G5-AR-004",
