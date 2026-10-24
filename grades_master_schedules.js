@@ -504,12 +504,6 @@ window.SMILE_KIDS_GRADE_SCHEDULES = {
       "2": {
         "arabic": null,
         "languages": null,
-        "general": null,
-        "all": []
-      },
-      "3": {
-        "arabic": null,
-        "languages": null,
         "general": {
           "subject": "G1 P.E",
           "teacher": "مس / بسمة",
@@ -520,6 +514,30 @@ window.SMILE_KIDS_GRADE_SCHEDULES = {
             "subject": "G1 P.E",
             "teacher": "مس / بسمة",
             "raw": "G1 P.E"
+          }
+        ]
+      },
+      "3": {
+        "arabic": {
+          "subject": "G1 حساب",
+          "teacher": "مس / نبيلة",
+          "raw": "G1 حساب"
+        },
+        "languages": {
+          "subject": "G1 Math",
+          "teacher": "مس / نبيلة",
+          "raw": "G1 Math"
+        },
+        "general": {
+          "subject": "G1 حساب",
+          "teacher": "مس / نبيلة",
+          "raw": "G1 حساب"
+        },
+        "all": [
+          {
+            "subject": "G1 حساب",
+            "teacher": "مس / نبيلة",
+            "raw": "G1 حساب"
           }
         ]
       },
@@ -2914,16 +2932,11 @@ window.SMILE_KIDS_GRADE_SCHEDULES = {
           "raw": "G4 Science"
         },
         "general": {
-          "subject": "G4 رياضيات",
-          "teacher": "مس / نبيلة",
-          "raw": "G4 رياضيات"
+          "subject": "G4 Science",
+          "teacher": "مس / سمر",
+          "raw": "G4 Science"
         },
         "all": [
-          {
-            "subject": "G4 رياضيات",
-            "teacher": "مس / نبيلة",
-            "raw": "G4 رياضيات"
-          },
           {
             "subject": "G4 Science",
             "teacher": "مس / سمر",
@@ -2932,16 +2945,20 @@ window.SMILE_KIDS_GRADE_SCHEDULES = {
         ]
       },
       "7": {
-        "arabic": null,
+        "arabic": {
+          "subject": "G4 رياضيات",
+          "teacher": "مس / نبيلة",
+          "raw": "G4 رياضيات"
+        },
         "languages": {
           "subject": "G4 English AL (لغات)",
           "teacher": "مس / يارا",
           "raw": "G4 English AL (لغات)"
         },
         "general": {
-          "subject": "G4 English AL (لغات)",
-          "teacher": "مس / يارا",
-          "raw": "G4 English AL (لغات)"
+          "subject": "G4 English AL (لغات) / رياضيات",
+          "teacher": "مس / يارا & مس / نبيلة",
+          "raw": "G4 English AL (لغات) / G4 رياضيات (عربي)"
         },
         "all": [
           {
@@ -3630,16 +3647,11 @@ window.SMILE_KIDS_GRADE_SCHEDULES = {
           "raw": "G5 Science"
         },
         "general": {
-          "subject": "G5 رياضيات",
-          "teacher": "مس / نبيلة",
-          "raw": "G5 رياضيات"
+          "subject": "G5 Science",
+          "teacher": "مس / سمر",
+          "raw": "G5 Science"
         },
         "all": [
-          {
-            "subject": "G5 رياضيات",
-            "teacher": "مس / نبيلة",
-            "raw": "G5 رياضيات"
-          },
           {
             "subject": "G5 Science",
             "teacher": "مس / سمر",
@@ -3688,22 +3700,31 @@ window.SMILE_KIDS_GRADE_SCHEDULES = {
         ]
       },
       "6": {
-        "arabic": null,
+        "arabic": {
+          "subject": "G5 رياضيات",
+          "teacher": "مس / نبيلة",
+          "raw": "G5 رياضيات"
+        },
         "languages": {
           "subject": "G5 English AL",
           "teacher": "مس / أميرة",
           "raw": "G5 English AL"
         },
         "general": {
-          "subject": "G5 English AL",
-          "teacher": "مس / أميرة",
-          "raw": "G5 English AL"
+          "subject": "G5 English AL / رياضيات",
+          "teacher": "مس / أميرة & مس / نبيلة",
+          "raw": "G5 English AL (لغات) / G5 رياضيات (عربي)"
         },
         "all": [
           {
             "subject": "G5 English AL",
             "teacher": "مس / أميرة",
             "raw": "G5 English AL"
+          },
+          {
+            "subject": "G5 رياضيات",
+            "teacher": "مس / نبيلة",
+            "raw": "G5 رياضيات"
           }
         ]
       },

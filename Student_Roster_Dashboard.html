@@ -2985,11 +2985,11 @@
               if (updatedRaw.includes('زيران') || updatedRaw.includes('Zayran')) {
                 updatedRaw = updatedRaw.split('إيلين أحمد زيران').join('إيلين أحمد زيدان').split('Ellen Ahmed Zayran').join('Ellen Ahmed Zeidan');
               }
-              if (updatedRaw.includes('عطاها')) {
-                updatedRaw = updatedRaw.split('معتز محمد عطاها').join('معتز محمد أطاها')
-                  .split('ميرا محمد عطاها').join('ميرا محمد أطاها')
-                  .split('ساره محمد عطاها').join('ساره محمد أطاها')
-                  .split('سارة محمد عطاها').join('سارة محمد أطاها');
+              if (updatedRaw.includes('عطاها') || updatedRaw.includes('أطاها')) {
+                updatedRaw = updatedRaw.split('معتز محمد أوطه باشي').join('معتز محمد أوطه باشي')
+                  .split('ميرا محمد أوطه باشي').join('ميرا محمد أوطه باشي')
+                  .split('سارة محمد أوطه باشي').join('سارة محمد أوطه باشي')
+                  .split('سارة محمد أوطه باشي').join('سارة محمد أوطه باشي');
               }
               const arr = JSON.parse(updatedRaw);
               if (Array.isArray(arr)) {
@@ -3064,20 +3064,20 @@
                     }
                   }
                   if (s.id === 'SK-G2-LN-004') {
-                    if (s.nameAr !== 'معتز محمد أطاها') {
-                      s.nameAr = 'معتز محمد أطاها';
+                    if (s.nameAr !== 'معتز محمد أوطه باشي') {
+                      s.nameAr = 'معتز محمد أوطه باشي';
                       modified = true;
                     }
                   }
                   if (s.id === 'SK-G4-LN-010') {
-                    if (s.nameAr !== 'ميرا محمد أطاها') {
-                      s.nameAr = 'ميرا محمد أطاها';
+                    if (s.nameAr !== 'ميرا محمد أوطه باشي') {
+                      s.nameAr = 'ميرا محمد أوطه باشي';
                       modified = true;
                     }
                   }
                   if (s.id === 'SK-G9-AR-001') {
-                    if (s.nameAr !== 'ساره محمد أطاها') {
-                      s.nameAr = 'ساره محمد أطاها';
+                    if (s.nameAr !== 'سارة محمد أوطه باشي') {
+                      s.nameAr = 'سارة محمد أوطه باشي';
                       modified = true;
                     }
                   }
@@ -6736,8 +6736,8 @@
     "track": "languages",
     "trackNameAr": "لغات (Math & Science)",
     "trackNameEn": "Languages Track",
-    "nameAr": "معتز محمد أطاها",
-    "nameEn": "Moataz Mohamed Ataha",
+    "nameAr": "معتز محمد أوطه باشي",
+    "nameEn": "Moataz Mohamed Ota Bashi",
     "gender": "male",
     "sampleScores": {},
     "attendanceRecords": {},
@@ -12585,8 +12585,8 @@
     "track": "languages",
     "trackNameAr": "لغات (Math & Science)",
     "trackNameEn": "Languages Track",
-    "nameAr": "ميرا محمد أطاها",
-    "nameEn": "Mira Mohamed Ataha",
+    "nameAr": "ميرا محمد أوطه باشي",
+    "nameEn": "Mira Mohamed Ota Bashi",
     "gender": "female",
     "sampleScores": {},
     "attendanceRecords": {},
@@ -20642,8 +20642,8 @@
     "track": "arabic",
     "trackNameAr": "عربي (حساب)",
     "trackNameEn": "Arabic Track",
-    "nameAr": "ساره محمد أطاها",
-    "nameEn": "Sara Mohamed Ataha",
+    "nameAr": "سارة محمد أوطه باشي",
+    "nameEn": "Sara Mohamed Ota Bashi",
     "gender": "female",
     "sampleScores": {},
     "attendanceRecords": {},

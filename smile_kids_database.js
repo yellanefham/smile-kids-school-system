@@ -65,18 +65,18 @@
       gender: 'female'
     },
     'SK-G2-LN-004': {
-      nameAr: 'معتز محمد أطاها',
-      nameEn: 'Moataz Mohamed Ataha',
+      nameAr: 'معتز محمد أوطه باشي',
+      nameEn: 'Moataz Mohamed Ota Bashi',
       gender: 'male'
     },
     'SK-G4-LN-010': {
-      nameAr: 'ميرا محمد أطاها',
-      nameEn: 'Mira Mohamed Ataha',
+      nameAr: 'ميرا محمد أوطه باشي',
+      nameEn: 'Mira Mohamed Ota Bashi',
       gender: 'female'
     },
     'SK-G9-AR-001': {
-      nameAr: 'ساره محمد أطاها',
-      nameEn: 'Sara Mohamed Ataha',
+      nameAr: 'سارة محمد أوطه باشي',
+      nameEn: 'Sara Mohamed Ota Bashi',
       gender: 'female'
     }
   };
@@ -3685,8 +3685,8 @@
     "track": "languages",
     "trackNameAr": "لغات (Math & Science)",
     "trackNameEn": "Languages Track",
-    "nameAr": "معتز محمد أطاها",
-    "nameEn": "Moataz Mohamed Ataha",
+    "nameAr": "معتز محمد أوطه باشي",
+    "nameEn": "Moataz Mohamed Ota Bashi",
     "gender": "male",
     "sampleScores": {},
     "attendanceRecords": {},
@@ -9534,8 +9534,8 @@
     "track": "languages",
     "trackNameAr": "لغات (Math & Science)",
     "trackNameEn": "Languages Track",
-    "nameAr": "ميرا محمد أطاها",
-    "nameEn": "Mira Mohamed Ataha",
+    "nameAr": "ميرا محمد أوطه باشي",
+    "nameEn": "Mira Mohamed Ota Bashi",
     "gender": "female",
     "sampleScores": {},
     "attendanceRecords": {},
@@ -17591,8 +17591,8 @@
     "track": "arabic",
     "trackNameAr": "عربي (حساب)",
     "trackNameEn": "Arabic Track",
-    "nameAr": "ساره محمد أطاها",
-    "nameEn": "Sara Mohamed Ataha",
+    "nameAr": "سارة محمد أوطه باشي",
+    "nameEn": "Sara Mohamed Ota Bashi",
     "gender": "female",
     "sampleScores": {},
     "attendanceRecords": {},
