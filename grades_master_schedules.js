@@ -538,6 +538,11 @@ window.SMILE_KIDS_GRADE_SCHEDULES = {
             "subject": "G1 حساب",
             "teacher": "مس / نبيلة",
             "raw": "G1 حساب"
+          },
+          {
+            "subject": "G1 إشراف",
+            "teacher": "مس / بسمة",
+            "raw": "G1 إشراف"
           }
         ]
       },
@@ -1306,11 +1311,7 @@ window.SMILE_KIDS_GRADE_SCHEDULES = {
           "teacher": "مس / نبيلة",
           "raw": "G2 حساب"
         },
-        "languages": {
-          "subject": "G2 إشراف (لغات)",
-          "teacher": "مس / بسمة",
-          "raw": "G2 إشراف (لغات)"
-        },
+        "languages": null,
         "general": {
           "subject": "G2 حساب",
           "teacher": "مس / نبيلة",
@@ -1321,11 +1322,6 @@ window.SMILE_KIDS_GRADE_SCHEDULES = {
             "subject": "G2 حساب",
             "teacher": "مس / نبيلة",
             "raw": "G2 حساب"
-          },
-          {
-            "subject": "G2 إشراف (لغات)",
-            "teacher": "مس / بسمة",
-            "raw": "G2 إشراف (لغات)"
           }
         ]
       },
