@@ -21448,6 +21448,7 @@
     AUTH_KEY: 'SK_SECURE_AUTH_2026_TOKEN_V1',
     AUTH_HEADER_NAME: 'X-SmileKids-Auth-Key',
     _isSyncingToCloud: false,
+    _cloudEndpointUnavailable: false,
     _syncDebounceTimer: null,
     _syncStatus: 'idle',
     _lastModified: 0,
@@ -21875,7 +21876,7 @@
     },
 
     syncFromCloud: async function(callback, queryParams) {
-      if (!this.CLOUD_API_URL || typeof fetch === 'undefined') return;
+      if (!this.CLOUD_API_URL || typeof fetch === 'undefined' || this._cloudEndpointUnavailable) return;
       // Do not pull from cloud if a local edit is pending cloud push
       if (this._isSyncingToCloud) return;
 
@@ -22083,13 +22084,14 @@
         }
         this._setSyncStatus('offline', 'لم يتم استرجاع بيانات');
       } catch(err) {
-        console.warn('Google Cloud syncFromCloud error (working offline):', err);
-        this._setSyncStatus('offline', err.message);
+        this._cloudEndpointUnavailable = true;
+        console.warn('Google Cloud syncFromCloud unavailable (switching to local mode for this session):', err.message || err);
+        this._setSyncStatus('offline', 'الوضع المحلي (السحابة غير متاحة)');
       }
     },
 
     syncToCloud: async function(options) {
-      if (!this.CLOUD_API_URL || typeof fetch === 'undefined') return;
+      if (!this.CLOUD_API_URL || typeof fetch === 'undefined' || this._cloudEndpointUnavailable) return { success: false, offline: true };
       options = options || {};
 
       // If debounced timer is pending and instant is not requested, handle cleanly
@@ -22179,9 +22181,10 @@
         }
         return res || { success: true };
       } catch(err) {
-        console.warn('Google Cloud syncToCloud error:', err);
-        this._setSyncStatus('offline', err.message);
-        return { success: false, error: err.message };
+        this._cloudEndpointUnavailable = true;
+        console.warn('Google Cloud syncToCloud unavailable (saved locally):', err.message || err);
+        this._setSyncStatus('offline', 'تم الحفظ محلياً (السحابة غير متاحة)');
+        return { success: false, offline: true, error: err.message };
       } finally {
         this._isSyncingToCloud = false;
       }

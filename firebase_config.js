@@ -935,6 +935,11 @@
           count: students.length
         };
       } catch(err) {
+        const isPermDenied = err && err.message && err.message.includes('403');
+        if (isPermDenied) {
+          console.warn('[SmileKids Firebase] تم رفض الوصول إلى Firestore (403 PERMISSION_DENIED) — يعمل النظام الآن بالبيانات المحلية بأمان.');
+          return { success: false, fallback: true, permissionDenied: true, error: err.message };
+        }
         console.error('[SmileKids Firebase] خطأ أثناء الجلب الشامل من Firestore عبر REST:', err);
         return { success: false, error: err.message };
       }
