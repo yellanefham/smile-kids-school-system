@@ -8062,7 +8062,7 @@
 
         // 1. Guaranteed Direct Sync from Google Firebase Firestore
         if (window.SmileKidsFirebase && typeof window.SmileKidsFirebase.fetchAllFromFirestore === 'function') {
-          const res = await window.SmileKidsFirebase.fetchAllFromFirestore();
+          const res = await window.SmileKidsFirebase.fetchAllFromFirestore(silent !== true);
           if (res && res.success) {
             // Merge Students & Subject Scores
             if (Array.isArray(res.students) && res.students.length > 0) {

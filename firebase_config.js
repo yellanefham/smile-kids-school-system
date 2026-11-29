@@ -58,6 +58,13 @@
   let dbInstance = null;
   let authInstance = null;
   let isSdkLoading = false;
+
+  // مشاركة القراءة الشاملة الواحدة: طلبات الجلب المتزامنة والمتقاربة زمنياً
+  // تتقاسم نفس النتيجة بدل تكرار تنزيل المجموعات كاملة عدة مرات عند كل فتح/تسجيل دخول.
+  let _fetchAllInflight = null;
+  let _fetchAllCache = { at: 0, res: null };
+  const FETCHALL_SHARE_MS = 30000;
+  const skCloneFetchResult = (r) => { try { return JSON.parse(JSON.stringify(r)); } catch(e) { return r; } };
   let activeListeners = [];
 
   // =======================================================================
@@ -949,9 +956,32 @@
     },
 
     /**
+     * جلب شامل لجميع الطلاب والدرجات والإعدادات - يتقاسم قراءة واحدة عبر
+     * الاستدعاءات المتزامنة والمتقاربة (30 ثانية). مرّر true لفرض جلب جديد
+     * (مثلاً زر التحديث اليدوي). لا يغيّر أي بيانات، فقط عدد مرات القراءة.
+     */
+    fetchAllFromFirestore: async function(forceFresh) {
+      if (!forceFresh) {
+        if (_fetchAllInflight) return skCloneFetchResult(await _fetchAllInflight);
+        if (_fetchAllCache.res && (Date.now() - _fetchAllCache.at) < FETCHALL_SHARE_MS) {
+          return skCloneFetchResult(_fetchAllCache.res);
+        }
+      }
+      const p = this._fetchAllFromFirestoreNetwork();
+      if (!forceFresh) _fetchAllInflight = p;
+      try {
+        const res = await p;
+        if (res && res.success) _fetchAllCache = { at: Date.now(), res: res };
+        return skCloneFetchResult(res);
+      } finally {
+        if (_fetchAllInflight === p) _fetchAllInflight = null;
+      }
+    },
+
+    /**
      * جلب شامل وفوري لجميع الطلاب والدرجات والإعدادات من سحابة Firestore (يدعم SDK مع Fallback إلى REST)
      */
-    fetchAllFromFirestore: async function() {
+    _fetchAllFromFirestoreNetwork: async function() {
       if (!this.canUseFirestore() && this.whenReady) {
         try { await this.whenReady; } catch(e) {}
       }
