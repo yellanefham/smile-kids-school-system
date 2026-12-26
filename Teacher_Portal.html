@@ -247,7 +247,7 @@
                   <option value="t1_octnov" selected>🍁 شهر أكتوبر ونوفمبر (الاختبار الشهري المجمع)</option>
                   <option value="t1_sep">🌱 شهر سبتمبر (بداية العام والتقييمات التمهيدية)</option>
                   <option value="t1_tasks"> شهر ديسمبر (المهام والأنشطة الشهرية)</option>
-                  <option value="t1_exam">❄️ شهر يناير (امتحان الميدتيرم Midterm Exam)</option>
+                  <option value="t1_exam">❄️ اختبار الترم الأول – شهر يناير</option>
                 </optgroup>
               </select>
             </div>
@@ -2213,11 +2213,11 @@
       't1_exam': {
         term: 't1',
         field: 'exam',
-        nameAr: 'شهر يناير (امتحان الميدتيرم Midterm Exam - منتصف العام)',
-        shortName: 'امتحان الميدتيرم (Midterm Exam)',
-        badge: '❄️ Midterm (نصف العام)',
-        max: 40,
-        desc: 'امتحان منتصف العام الدراسي المقرّر في شهر يناير (Midterm Exam)'
+        nameAr: 'اختبار الترم الأول – شهر يناير',
+        shortName: 'اختبار الترم الأول (يناير)',
+        badge: '❄️ اختبار الترم الأول',
+        max: 30,
+        desc: 'اختبار الترم الأول (شهر يناير) بنفس درجات اختبار أكتوبر ونوفمبر: الرياضيات والحساب واللغة العربية من 30، التربية الدينية من 20، وباقي المواد بنفس درجة امتحان شهر سبتمبر'
       },
 
       // Term 2 (ينتهي في شهر 5 - مايو)
@@ -2290,6 +2290,11 @@
         if (os.includes('religion') || os.includes('دين') || os.includes('islam')) return 20;
         if (os === 'english_ol' && parseInt(curGrade) === 2) return 25; // G2 English OL: 25 per photographed sheet header (user-approved)
         return getActiveMaxScore('t1_sep', curSubj, curGrade);
+      }
+
+      // First-term exam (January): exactly the same maximums as the October-November exam already run on the site.
+      if (monthKey === 't1_exam') {
+        return getActiveMaxScore('t1_octnov', curSubj, curGrade);
       }
 
       // Check custom max scores per grade
@@ -2389,7 +2394,7 @@
             <option value="t1_octnov">🍁 شهر أكتوبر ونوفمبر (الاختبار الشهري المجمع)</option>
             <option value="t1_sep">🌱 شهر سبتمبر (بداية العام والتقييمات التمهيدية)</option>
             <option value="t1_tasks"> شهر ديسمبر (المهام والأنشطة الشهرية)</option>
-            <option value="t1_exam">❄️ شهر يناير (امتحان الميدتيرم Midterm Exam)</option>
+            <option value="t1_exam">❄️ اختبار الترم الأول – شهر يناير</option>
           </optgroup>
         `;
         if (targetValue) {
@@ -2718,7 +2723,7 @@
                   <button onclick="setExamMonth('t1_octnov')" class="px-2 py-0.5 bg-amber-900/60 hover:bg-amber-600 text-amber-200 hover:text-white rounded text-[11px] font-black border border-amber-600/50">أكتوبر ونوفمبر 🍁</button>
                   <button onclick="setExamMonth('t1_sep')" class="px-2 py-0.5 bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white rounded text-[11px] font-bold border border-slate-700">سبتمبر</button>
                   <button onclick="setExamMonth('t1_tasks')" class="px-2 py-0.5 bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white rounded text-[11px] font-bold border border-slate-700">ديسمبر</button>
-                  <button onclick="setExamMonth('t1_exam')" class="px-2.5 py-0.5 bg-purple-900/60 hover:bg-purple-700 text-purple-200 hover:text-white rounded text-[11px] font-bold border border-purple-600/50">امتحان الميدتيرم Midterm ❄️</button>
+                  <button onclick="setExamMonth('t1_exam')" class="px-2.5 py-0.5 bg-purple-900/60 hover:bg-purple-700 text-purple-200 hover:text-white rounded text-[11px] font-bold border border-purple-600/50">اختبار الترم الأول – يناير ❄️</button>
                 ` : `
                   <button onclick="setExamMonth('t2_m1')" class="px-2 py-0.5 bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white rounded text-[11px] font-bold border border-slate-700">فبراير</button>
                   <button onclick="setExamMonth('t2_m2')" class="px-2 py-0.5 bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white rounded text-[11px] font-bold border border-slate-700">مارس</button>
@@ -2773,7 +2778,7 @@
                    ديسمبر (أنشطة) <span class="text-[10px] text-amber-300 font-bold block">من ${tasksMax} 🔍</span>
                 </th>
                 <th class="p-3 w-32 text-center bg-purple-950/40 border-r border-slate-700 cursor-pointer hover:bg-purple-900/40 transition" onclick="setExamMonth('t1_exam')" title="انتقال لرصد هذا الامتحان فقط">
-                  ❄️ يناير (الميدتيرم Midterm) <span class="text-[10px] text-amber-300 font-bold block">من ${examMax} 🔍</span>
+                  ❄️ اختبار الترم الأول – يناير <span class="text-[10px] text-amber-300 font-bold block">من ${examMax} 🔍</span>
                 </th>
               </tr>
             `;
@@ -3358,7 +3363,7 @@
           const tasksMax = getActiveMaxScore('t1_tasks', subjectId, grade);
           const examMax = getActiveMaxScore('t1_exam', subjectId, grade);
 
-          csv += `م,كود الطالب,اسم الطالب,المسار,سبتمبر (من ${sepMax}),أكتوبر ونوفمبر (من ${octnovMax}),أنشطة ديسمبر (من ${tasksMax}),امتحان نصف العام يناير (من ${examMax})\n`;
+          csv += `م,كود الطالب,اسم الطالب,المسار,سبتمبر (من ${sepMax}),أكتوبر ونوفمبر (من ${octnovMax}),أنشطة ديسمبر (من ${tasksMax}),اختبار الترم الأول – يناير (من ${examMax})\n`;
           filtered.forEach((st, idx) => {
             const key = 'st_' + st.id + '_' + term + '_' + subjectId;
             const saved = allGrades[key] || { sep: 0, m1: 0, m2: 0, octnov: 0, tasks: 0, exam: 0 };
