@@ -1522,7 +1522,7 @@
               <option value="t1_sep">تقييم شهر سبتمبر - SEPTEMBER REPORT</option>
               <option value="t1_octnov" selected>اختبار أكتوبر ونوفمبر (المجمع) - OCT-NOV REPORT</option>
               <option value="t1_tasks">المهام الأدائية (ديسمبر) - TASKS REPORT</option>
-              <option value="t1_exam">امتحان منتصف العام (الفصل الأول) - FIRST TERM REPORT</option>
+              <option value="t1_exam">اختبار الترم الأول – شهر يناير - FIRST TERM REPORT</option>
               <option value="t2_m1">اختبار شهر فبراير (شهر 1 ف2) - TERM 2 FIRST MONTH REPORT</option>
               <option value="t2_m2">اختبار شهر مارس (شهر 2 ف2) - TERM 2 SECOND MONTH REPORT</option>
               <option value="t2_tasks">المهام الأدائية (أبريل) - TERM 2 TASKS REPORT</option>
@@ -1671,7 +1671,7 @@
               <option value="t1_sep">تقييم شهر سبتمبر - SEPTEMBER REPORT</option>
               <option value="t1_octnov" selected>اختبار أكتوبر ونوفمبر (المجمع) - OCT-NOV REPORT</option>
               <option value="t1_tasks">المهام الأدائية (ديسمبر) - TASKS REPORT</option>
-              <option value="t1_exam">امتحان نصف العام (يناير) - FIRST TERM REPORT</option>
+              <option value="t1_exam">اختبار الترم الأول – شهر يناير - FIRST TERM REPORT</option>
               <option value="t2_m1">اختبار شهر 1 (فبراير) - TERM 2 FIRST MONTH REPORT</option>
               <option value="t2_m2">اختبار شهر 2 (مارس) - TERM 2 SECOND MONTH REPORT</option>
               <option value="t2_tasks">المهام الأدائية (أبريل) - TERM 2 TASKS REPORT</option>
@@ -2805,7 +2805,7 @@
           <select id="export-rank-period-select" onchange="renderRankExportStudents()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold focus:border-purple-400 focus:outline-none">
             <option value="t1_sep">اختبارات شهر سبتمبر 2026</option>
             <option value="t1_octnov" selected>اختبار أكتوبر ونوفمبر (المجمع)</option>
-            <option value="t1_exam">امتحان نصف العام الدراسي الأول</option>
+            <option value="t1_exam">اختبار الترم الأول – شهر يناير</option>
           </select>
         </div>
       </div>
@@ -6645,7 +6645,7 @@
         't1_m1': 'OCTOBER MONTHLY REPORT (MONTH 1)',
         't1_m2': 'NOVEMBER MONTHLY REPORT (MONTH 2)',
         't1_tasks': 'DECEMBER PERFORMANCE TASKS REPORT',
-        't1_exam': 'FIRST TERM MIDTERM REPORT',
+        't1_exam': 'FIRST TERM EXAM REPORT',
         't2_m1': 'TERM 2 - FIRST MONTH REPORT',
         't2_m2': 'TERM 2 - SECOND MONTH REPORT',
         't2_tasks': 'TERM 2 - PERFORMANCE TASKS',
@@ -6758,7 +6758,7 @@
         t1_octnov: { ar: 'اختبار أكتوبر ونوفمبر المجمع (الفصل الأول)', en: 'Term 1: October-November Combined Assessment' },
         t1_m1: { ar: 'اختبار شهر 1 (الفصل الأول)', en: 'Term 1: 1st Monthly Assessment' },
         t1_m2: { ar: 'اختبار شهر 2 (الفصل الأول)', en: 'Term 1: 2nd Monthly Assessment' },
-        t1_exam: { ar: 'امتحان منتصف العام ونهاية الفصل الأول', en: 'First Term Final Examination' },
+        t1_exam: { ar: 'اختبار الترم الأول – شهر يناير', en: 'First Term Examination' },
         t2_m1: { ar: 'اختبار شهر 1 (الفصل الثاني)', en: 'Term 2: 1st Monthly Assessment' },
         t2_m2: { ar: 'اختبار شهر 2 (الفصل الثاني)', en: 'Term 2: 2nd Monthly Assessment' },
         t2_exam: { ar: 'امتحان آخر العام ونهاية الفصل الثاني', en: 'Second Term Final Examination' },
@@ -6897,7 +6897,7 @@
             <th class="py-3 px-2 text-center border-r border-slate-800 min-w-[95px] whitespace-nowrap">
               <div class="font-black text-white text-xs sm:text-[13px] leading-tight">${displayName}</div>
               ${subDetail ? `<div class="text-[10px] text-slate-400 font-medium leading-none mt-0.5">${subDetail}</div>` : ''}
-              <div class="text-[10px] font-black ${isRel ? 'text-slate-400' : 'text-amber-400'} mt-1 font-mono bg-slate-950/70 py-0.5 px-2 rounded-md inline-block">العظمى: ${currentGradesPeriod === 't1_octnov' ? getOctNovSubjectMax(currentGrade, sub.id, sub.name) : sub.max}</div>
+              <div class="text-[10px] font-black ${isRel ? 'text-slate-400' : 'text-amber-400'} mt-1 font-mono bg-slate-950/70 py-0.5 px-2 rounded-md inline-block">العظمى: ${periodUsesOctNovMax(currentGradesPeriod) ? getOctNovSubjectMax(currentGrade, sub.id, sub.name) : sub.max}</div>
             </th>
           `;
         }).join('');
@@ -6937,7 +6937,7 @@
           if (s.track === 'arabic' && sub.id === 'english_al') {
             return `<td class="py-2.5 px-1.5 text-center border-r border-slate-800/80 text-slate-500 font-mono font-bold text-sm bg-slate-950/40" title="مادة Connect Plus لقسم اللغات فقط">—</td>`;
           }
-          const subMax = (currentGradesPeriod === 't1_octnov') ? getOctNovSubjectMax(s.grade, sub.id, sub.name) : sub.max;
+          const subMax = periodUsesOctNovMax(currentGradesPeriod) ? getOctNovSubjectMax(s.grade, sub.id, sub.name) : sub.max;
           const scoreData = getStudentSubjectScore(s, sub.id, currentGradesPeriod);
           const val = scoreData ? scoreData.score : null;
           const isRecorded = Boolean(scoreData && scoreData.isRecorded && scoreData.score > 0);
@@ -7319,6 +7319,11 @@
       const custom = (CUSTOM_SUBJECT_MAX && CUSTOM_SUBJECT_MAX[grade] && CUSTOM_SUBJECT_MAX[grade][subjId] !== undefined)
         ? parseFloat(CUSTOM_SUBJECT_MAX[grade][subjId]) : null;
       return (custom && custom > 0) ? custom : getDefaultSubjectMax(grade, subjId);
+    }
+
+    // The first-term exam (January) carries exactly the same maximums as the October-November exam.
+    function periodUsesOctNovMax(periodKey) {
+      return periodKey === 't1_octnov' || periodKey === 't1_exam';
     }
 
     function getDefaultSubjectMax(grade, subjId) {
@@ -8295,7 +8300,7 @@
       let configuredMax = (CUSTOM_SUBJECT_MAX && CUSTOM_SUBJECT_MAX[student.grade] && CUSTOM_SUBJECT_MAX[student.grade][subjectId] !== undefined)
         ? parseFloat(CUSTOM_SUBJECT_MAX[student.grade][subjectId])
         : null;
-      if (periodKey === 't1_octnov') {
+      if (periodUsesOctNovMax(periodKey)) {
         const octCfgSub = (getGradeSubjectsConfig(student.grade, student.track) || []).find(s => s.id === subjectId);
         configuredMax = getOctNovSubjectMax(student.grade, subjectId, octCfgSub ? octCfgSub.name : '');
       }
@@ -8431,7 +8436,7 @@
         if (isNonTotal) return;
 
         const scoreData = getStudentSubjectScore(student, sub.id, periodKey);
-        const configuredMax = (periodKey === 't1_octnov')
+        const configuredMax = periodUsesOctNovMax(periodKey)
           ? getOctNovSubjectMax(student.grade, sub.id, sub.name)
           : ((CUSTOM_SUBJECT_MAX && CUSTOM_SUBJECT_MAX[student.grade] && CUSTOM_SUBJECT_MAX[student.grade][sub.id] !== undefined)
             ? parseFloat(CUSTOM_SUBJECT_MAX[student.grade][sub.id])
@@ -8773,7 +8778,7 @@
         't1_m1': 'اختبار شهر أكتوبر (الشهر الأول)',
         't1_m2': 'اختبار شهر نوفمبر (الشهر الثاني)',
         't1_tasks': 'تقرير المهام الأدائية والأنشطة (شهر ديسمبر)',
-        't1_exam': 'امتحان نصف العام الدراسي (الميدتيرم)',
+        't1_exam': 'اختبار الترم الأول – شهر يناير',
         't2_m1': 'اختبار شهر فبراير (الشهر الأول)',
         't2_m2': 'اختبار شهر مارس (الشهر الثاني)',
         't2_tasks': 'تقرير المهام الأدائية والأنشطة (شهر أبريل)',
@@ -8785,7 +8790,7 @@
         't1_m1': 'OCTOBER MONTHLY REPORT (MONTH 1)',
         't1_m2': 'NOVEMBER MONTHLY REPORT (MONTH 2)',
         't1_tasks': 'DECEMBER PERFORMANCE TASKS REPORT',
-        't1_exam': 'FIRST TERM MIDTERM REPORT',
+        't1_exam': 'FIRST TERM EXAM REPORT',
         't2_m1': 'FEBRUARY MONTHLY REPORT (MONTH 1)',
         't2_m2': 'MARCH MONTHLY REPORT (MONTH 2)',
         't2_tasks': 'TERM 2 PERFORMANCE TASKS REPORT',
@@ -8837,7 +8842,7 @@
         const isRecorded = Boolean(scoreData && scoreData.isRecorded && scoreData.score > 0);
 
         // Accurate maximum score: octnov combined exam has its own max rules; otherwise custom max overrides per grade/subject first
-        const configuredMax = (periodKey === 't1_octnov')
+        const configuredMax = periodUsesOctNovMax(periodKey)
           ? getOctNovSubjectMax(st.grade, subj.id, subj.name)
           : ((CUSTOM_SUBJECT_MAX && CUSTOM_SUBJECT_MAX[st.grade] && CUSTOM_SUBJECT_MAX[st.grade][subj.id] !== undefined)
             ? parseFloat(CUSTOM_SUBJECT_MAX[st.grade][subj.id])
@@ -10169,7 +10174,7 @@
         't1_m1': 'اختبار شهر أكتوبر (الشهر الأول)',
         't1_m2': 'اختبار شهر نوفمبر (الشهر الثاني)',
         't1_tasks': 'تقرير المهام الأدائية والأنشطة (شهر ديسمبر)',
-        't1_exam': 'امتحان نصف العام الدراسي (الميدتيرم)',
+        't1_exam': 'اختبار الترم الأول – شهر يناير',
         't2_m1': 'اختبار شهر فبراير (الشهر الأول)',
         't2_m2': 'اختبار شهر مارس (الشهر الثاني)',
         't2_tasks': 'تقرير المهام الأدائية والأنشطة (شهر أبريل)',
@@ -10356,7 +10361,7 @@ Smile Kids school ☺`;
     const GRADING_PERIODS_ORDER = [
       { key: 't1_sep', titleAr: 'تقييم شهر سبتمبر (التمهيدي)', titleEn: 'Term 1: September Assessment', defaultMax: 30 },
       { key: 't1_octnov', titleAr: 'اختبار أكتوبر ونوفمبر (المجمع)', titleEn: 'Term 1: October-November Combined Assessment', defaultMax: 30 },
-      { key: 't1_exam', titleAr: 'امتحان نصف العام (الفصل الأول)', titleEn: 'Term 1 Final Examination', defaultMax: 30, requires: 't1_octnov', reqName: 'اختبار أكتوبر ونوفمبر' },
+      { key: 't1_exam', titleAr: 'اختبار الترم الأول – شهر يناير', titleEn: 'Term 1 First Term Examination', defaultMax: 30, requires: 't1_octnov', reqName: 'اختبار أكتوبر ونوفمبر' },
       { key: 't2_m1', titleAr: 'اختبار شهر 1 (فبراير)', titleEn: 'Term 2: 1st Monthly Assessment', defaultMax: 20, requires: 't1_exam', reqName: 'امتحان نصف العام' },
       { key: 't2_m2', titleAr: 'اختبار شهر 2 (مارس)', titleEn: 'Term 2: 2nd Monthly Assessment', defaultMax: 20, requires: 't2_m1', reqName: 'شهر 1 (فبراير)' },
       { key: 't2_exam', titleAr: 'امتحان نهاية العام (الفصل الثاني)', titleEn: 'Second Term Final Examination', defaultMax: 30, requires: 't2_m2', reqName: 'شهر 2 (مارس)' }
@@ -10489,7 +10494,7 @@ Smile Kids school ☺`;
         // If current value is untouched or default, adjust
         if (!maxInp.dataset.userEdited) {
           const cfg = getGradeSubjectsConfig(currentTgGrade, 'languages').find(s => s.id === currentTgSubjectId);
-          const defScore = (currentTgPeriod === 't1_octnov') ? getOctNovSubjectMax(currentTgGrade, currentTgSubjectId, cfg ? cfg.name : '') : (cfg ? cfg.max : pDef.defaultMax);
+          const defScore = periodUsesOctNovMax(currentTgPeriod) ? getOctNovSubjectMax(currentTgGrade, currentTgSubjectId, cfg ? cfg.name : '') : (cfg ? cfg.max : pDef.defaultMax);
           maxInp.value = defScore;
           currentTgMaxScore = defScore;
         } else {
