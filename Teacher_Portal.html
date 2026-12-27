@@ -2298,7 +2298,8 @@
       if (monthKey === 't1_exam') {
         try {
           const storedObj = JSON.parse(localStorage.getItem('smile_kids_custom_max_scores') || '{}');
-          if (storedObj && storedObj[curGrade] && storedObj[curGrade][curSubj] !== undefined) {
+          const isEnglish = (curSubj === 'english_ol' || curSubj === 'english_al');
+          if (isEnglish && storedObj && storedObj[curGrade] && storedObj[curGrade][curSubj] !== undefined) {
             const cVal = parseFloat(storedObj[curGrade][curSubj]);
             if (!isNaN(cVal) && cVal > 0) return cVal;
           }
