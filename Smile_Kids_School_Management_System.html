@@ -444,7 +444,7 @@
               <th class="py-2 px-2 bg-indigo-900 border-x border-indigo-700" colspan="4">الترم الأول (Term 1)</th>
               <th class="py-2 px-2 bg-blue-900 border-x border-blue-700" colspan="4">الترم الثاني (Term 2)</th>
               <th class="py-2.5 px-3 bg-slate-900" rowspan="2">المجموع السنوي</th>
-              <th class="py-2.5 px-3" rowspan="2">التقدير النهائي</th>
+              <th class="py-2.5 px-3" rowspan="2">التقدير النهائي (المركز)</th>
               <th class="py-2.5 px-3" rowspan="2">إجراءات</th>
             </tr>
             <tr class="bg-slate-100 text-slate-700 text-[10px] font-bold text-center border-b border-slate-200">
@@ -1227,17 +1227,8 @@ function initStudentScores(rawList) {
   return rawList.map(s => {
     const item = JSON.parse(JSON.stringify(s));
     if (!item.termsScores) {
-      item.termsScores = {
-        t1_m1: 19.5,
-        t1_m2: 20,
-        t1_exam: 29.5,
-        t1_total: 98,
-        t2_m1: 19,
-        t2_m2: 20,
-        t2_exam: 30,
-        t2_total: 98,
-        annual_total: 98
-      };
+      // A term starts empty. No invented marks.
+      item.termsScores = {};
     }
     if (!item.attendanceRecords) {
       item.attendanceRecords = {};
@@ -1383,6 +1374,58 @@ function getAppreciation(percentage) {
   return { key: 'needsImprovement', ar: 'يحتاج تحسين (Support)', en: 'Needs Support', badge: 'bg-rose-100 text-rose-900 border-rose-300' };
 }
 
+// ==========================================================
+// January exam place: التقدير النهائي = the place by missing marks,
+// with the empty bands closed up so places run consecutively
+// (full marks = الأول, up to 2 missing = الثاني, up to 4 = الثالث, ...).
+// Religion is outside the total. Computed inside the same grade and section.
+// ==========================================================
+function janAcademicSubjects(grade, track) {
+  const g = parseInt(grade) || 1;
+  const lang = (track === 'languages');
+  if (g <= 3) return lang ? ['arabic', 'english_ol', 'english_al', 'math'] : ['arabic', 'english_ol', 'math'];
+  return lang ? ['arabic', 'english_ol', 'english_al', 'math', 'science', 'social'] : ['arabic', 'english_ol', 'math', 'science', 'social'];
+}
+
+function januaryTotals(st) {
+  const ss = st.subjectScores || {};
+  const expected = janAcademicSubjects(st.grade, st.track);
+  let score = 0, max = 0, recorded = 0;
+  expected.forEach(id => {
+    const entry = ss[id] && ss[id].scores ? ss[id].scores['t1_exam'] : null;
+    if (!entry) return;
+    const raw = (typeof entry === 'object' && entry !== null) ? entry.score : entry;
+    const sc = parseFloat(raw);
+    if (!isFinite(sc) || sc <= 0) return;
+    score += Math.ceil(sc); // half marks round up before ranking
+    const mx = (typeof entry === 'object' && entry !== null) ? parseFloat(entry.maxScore) : NaN;
+    if (isFinite(mx) && mx > 0) max += mx;
+    recorded++;
+  });
+  return { score: score, max: max, recorded: recorded, expected: expected.length };
+}
+
+function computeJanuaryPlaces(list) {
+  const out = {};
+  const rows = list.map(st => ({ id: st.id, t: januaryTotals(st) }))
+    .filter(r => r.t.expected > 0 && r.t.max > 0 && r.t.recorded >= r.t.expected);
+  if (!rows.length) return out;
+  const bandOf = r => {
+    const lost = Math.max(0, Math.round((r.t.max - r.t.score) * 100) / 100);
+    return lost <= 0 ? 1 : Math.ceil(lost / 2) + 1;
+  };
+  const bands = Array.from(new Set(rows.map(bandOf))).sort((a, b) => a - b);
+  const placeOfBand = {};
+  bands.forEach((b, i) => { placeOfBand[b] = i + 1; });
+  rows.forEach(r => { out[r.id] = placeOfBand[bandOf(r)]; });
+  return out;
+}
+
+function placeLabel(n) {
+  const names = ['', 'المركز الأول 🥇', 'المركز الثاني 🥈', 'المركز الثالث 🥉', 'المركز الرابع', 'المركز الخامس', 'المركز السادس', 'المركز السابع', 'المركز الثامن', 'المركز التاسع', 'المركز العاشر'];
+  return names[n] || ('المركز ' + n);
+}
+
 function handleGradesSearch(val) {
   state.gradesSearchQuery = (val || '').trim().toLowerCase();
   renderGradesView();
@@ -1436,22 +1479,26 @@ function renderGradesView() {
   const subEl = document.getElementById('stat-grades-sub');
   if (subEl) subEl.innerText = `Grade ${state.currentGrade} • ${state.currentTrack === 'arabic' ? 'عربي' : 'لغات'}`;
 
-  let t1Sum = 0, t2Sum = 0, honors = 0;
+  let t1Sum = 0, t1SumCount = 0, t2Sum = 0, t2SumCount = 0, honors = 0;
   filtered.forEach(s => {
     const sc = s.termsScores || {};
-    const t1 = parseFloat(sc.t1_total) || 0;
-    const t2 = parseFloat(sc.t2_total) || 0;
-    t1Sum += t1;
-    t2Sum += t2;
-    if ((t1 + t2) / 2 >= 85) honors++;
+    const pctOf = keys => {
+      const vals = keys.map(k => { const n = parseFloat(sc[k]); return (isFinite(n) && n > 0) ? n : null; }).filter(v => v !== null);
+      return vals.length ? (vals.reduce((a, v) => a + v, 0) / 70) * 100 : null;
+    };
+    const t1 = pctOf(['t1_m1', 't1_m2', 't1_exam']);
+    const t2 = pctOf(['t2_m1', 't2_m2', 't2_exam']);
+    if (t1 !== null) { t1Sum += t1; t1SumCount++; }
+    if (t2 !== null) { t2Sum += t2; t2SumCount++; }
+    if (t1 !== null && t2 !== null && (t1 + t2) / 2 >= 85) honors++;
   });
 
-  const t1Avg = filtered.length > 0 ? (t1Sum / filtered.length).toFixed(1) : 100;
-  const t2Avg = filtered.length > 0 ? (t2Sum / filtered.length).toFixed(1) : 100;
+  const t1Avg = t1SumCount > 0 ? (t1Sum / t1SumCount).toFixed(1) : '—';
+  const t2Avg = t2SumCount > 0 ? (t2Sum / t2SumCount).toFixed(1) : '—';
   const t1AvgEl = document.getElementById('stat-term1-avg');
-  if (t1AvgEl) t1AvgEl.innerText = `${t1Avg}%`;
+  if (t1AvgEl) t1AvgEl.innerText = t1SumCount > 0 ? `${t1Avg}%` : '—';
   const t2AvgEl = document.getElementById('stat-term2-avg');
-  if (t2AvgEl) t2AvgEl.innerText = `${t2Avg}%`;
+  if (t2AvgEl) t2AvgEl.innerText = t2SumCount > 0 ? `${t2Avg}%` : '—';
   const honEl = document.getElementById('stat-grades-honors-count');
   if (honEl) honEl.innerText = honors;
 
@@ -1467,12 +1514,26 @@ function renderGradesView() {
   }
   if (emptyState) emptyState.classList.add('hidden');
 
+  // التقدير النهائي = January place by missing marks (gaps closed) inside this grade + section
+  const janPlaces = computeJanuaryPlaces(filtered);
+
   tbody.innerHTML = filtered.map((s, idx) => {
-    const sc = s.termsScores || { t1_m1: 20, t1_m2: 20, t1_exam: 30, t1_total: 98, t2_m1: 20, t2_m2: 20, t2_exam: 30, t2_total: 98, annual_total: 98 };
-    const t1Total = (parseFloat(sc.t1_m1) || 0) + (parseFloat(sc.t1_m2) || 0) + (parseFloat(sc.t1_exam) || 0) + 28; // scale to 100
-    const t2Total = (parseFloat(sc.t2_m1) || 0) + (parseFloat(sc.t2_m2) || 0) + (parseFloat(sc.t2_exam) || 0) + 28;
-    const annualTotal = Math.min(100, Math.round(((t1Total + t2Total) / 2) * 10) / 10);
-    const app = getAppreciation(annualTotal);
+    const sc = s.termsScores || {};
+    const toMark = v => { const n = parseFloat(v); return (isFinite(n) && n > 0) ? n : null; };
+    const t1Marks = [toMark(sc.t1_m1), toMark(sc.t1_m2), toMark(sc.t1_exam)];
+    const t2Marks = [toMark(sc.t2_m1), toMark(sc.t2_m2), toMark(sc.t2_exam)];
+    const t1Count = t1Marks.filter(v => v !== null).length;
+    const t2Count = t2Marks.filter(v => v !== null).length;
+    const TERM_MAX = 70; // شهر 1 (20) + شهر 2 (20) + اختبار الترم (30)
+    const t1Total = t1Count ? t1Marks.reduce((a, v) => a + (v || 0), 0) : null;
+    const t2Total = t2Count ? t2Marks.reduce((a, v) => a + (v || 0), 0) : null;
+    const t1Pct = t1Count ? Math.round((t1Total / TERM_MAX) * 1000) / 10 : null;
+    const t2Pct = t2Count ? Math.round((t2Total / TERM_MAX) * 1000) / 10 : null;
+    const annualTotal = (t1Pct !== null && t2Pct !== null) ? Math.round(((t1Pct + t2Pct) / 2) * 10) / 10 : null;
+    const placeNo = janPlaces[s.id] || null;
+    const placeTxt = placeNo ? placeLabel(placeNo) : 'لم يُرصد';
+    const appBadge = placeNo ? 'bg-amber-50 text-amber-900 border-amber-300' : 'bg-slate-100 text-slate-500 border-slate-300';
+    const cellTxt = v => (v === null || v === undefined) ? '<span class="text-slate-300">—</span>' : v;
 
     return `
       <tr class="hover:bg-slate-50/80 transition-colors">
@@ -1483,22 +1544,22 @@ function renderGradesView() {
         <td class="py-2.5 px-4 font-en font-semibold text-slate-700">${s.nameEn || '-'}</td>
         
         <!-- Term 1 -->
-        <td class="py-2 px-2 text-center font-en font-bold text-indigo-900 border-r">${sc.t1_m1 ?? 20}</td>
-        <td class="py-2 px-2 text-center font-en font-bold text-indigo-900">${sc.t1_m2 ?? 20}</td>
-        <td class="py-2 px-2 text-center font-en font-bold text-indigo-900">${sc.t1_exam ?? 30}</td>
-        <td class="py-2 px-2 text-center font-en font-black text-indigo-950 bg-indigo-50 border-l">${Math.round(t1Total)}</td>
+        <td class="py-2 px-2 text-center font-en font-bold text-indigo-900 border-r">${cellTxt(toMark(sc.t1_m1))}</td>
+        <td class="py-2 px-2 text-center font-en font-bold text-indigo-900">${cellTxt(toMark(sc.t1_m2))}</td>
+        <td class="py-2 px-2 text-center font-en font-bold text-indigo-900">${cellTxt(toMark(sc.t1_exam))}</td>
+        <td class="py-2 px-2 text-center font-en font-black text-indigo-950 bg-indigo-50 border-l">${cellTxt(t1Total)}</td>
         
         <!-- Term 2 -->
-        <td class="py-2 px-2 text-center font-en font-bold text-blue-900 border-r">${sc.t2_m1 ?? 20}</td>
-        <td class="py-2 px-2 text-center font-en font-bold text-blue-900">${sc.t2_m2 ?? 20}</td>
-        <td class="py-2 px-2 text-center font-en font-bold text-blue-900">${sc.t2_exam ?? 30}</td>
-        <td class="py-2 px-2 text-center font-en font-black text-blue-950 bg-blue-50 border-l">${Math.round(t2Total)}</td>
+        <td class="py-2 px-2 text-center font-en font-bold text-blue-900 border-r">${cellTxt(toMark(sc.t2_m1))}</td>
+        <td class="py-2 px-2 text-center font-en font-bold text-blue-900">${cellTxt(toMark(sc.t2_m2))}</td>
+        <td class="py-2 px-2 text-center font-en font-bold text-blue-900">${cellTxt(toMark(sc.t2_exam))}</td>
+        <td class="py-2 px-2 text-center font-en font-black text-blue-950 bg-blue-50 border-l">${cellTxt(t2Total)}</td>
 
         <!-- Annual & Appreciation -->
-        <td class="py-2.5 px-3 text-center font-en font-black text-slate-950 text-sm bg-amber-50/40">${annualTotal}</td>
+        <td class="py-2.5 px-3 text-center font-en font-black text-slate-950 text-sm bg-amber-50/40">${cellTxt(annualTotal)}</td>
         <td class="py-2.5 px-3 text-center">
-          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-black border ${app.badge}">
-            ${app.ar}
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-black border ${appBadge}">
+            ${placeTxt}
           </span>
         </td>
 
@@ -1807,7 +1868,7 @@ function renderTeacherStudentGrid() {
 
   container.innerHTML = filtered.map((s, idx) => {
     const sc = s.termsScores || {};
-    const val = sc[period] !== undefined ? sc[period] : maxScore;
+    const val = (sc[period] !== undefined && sc[period] !== null && parseFloat(sc[period]) > 0) ? sc[period] : '';
 
     return `
       <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200 hover:border-purple-300 transition">
@@ -1840,9 +1901,11 @@ function saveTeacherGradeForm() {
   filtered.forEach(s => {
     const inp = document.getElementById(`tg-score-${s.id}`);
     if (inp) {
-      const val = parseFloat(inp.value) || 0;
+      const rawVal = String(inp.value || '').trim();
+      const val = rawVal === '' ? null : parseFloat(rawVal);
       if (!s.termsScores) s.termsScores = {};
-      s.termsScores[period] = val;
+      if (val !== null && isFinite(val) && val > 0) s.termsScores[period] = val;
+      else delete s.termsScores[period];
     }
   });
 
@@ -1930,11 +1993,12 @@ function generateSingleCertificateHTML(st, lang, pKey) {
   let score = sc[periodKey];
   let max = 20;
   if (periodKey === 't1_exam' || periodKey === 't2_exam') max = 30;
-  if (periodKey === 'annual') { score = sc.annual_total || 98; max = 100; }
-  if (score === undefined) score = max;
+  if (periodKey === 'annual') { score = sc.annual_total; max = 100; }
 
-  const perc = Math.min(100, Math.round((score / max) * 100));
-  const app = getAppreciation(perc);
+  const hasScore = score !== undefined && score !== null && String(score).trim() !== '' && isFinite(parseFloat(score)) && parseFloat(score) > 0;
+  const perc = hasScore ? Math.min(100, Math.round((parseFloat(score) / max) * 100)) : 0;
+  const app = hasScore ? getAppreciation(perc) : { key: 'pending', ar: 'لم يُرصد', en: 'Not recorded' };
+  const scoreText = hasScore ? score : '—';
   const examTitle = getPeriodTitle(periodKey, lang);
   const quote = getEncouragementQuote(app.key, lang);
   const gradeAr = getGradeArabicName(st.grade);
@@ -1987,7 +2051,7 @@ function generateSingleCertificateHTML(st, lang, pKey) {
             تقديراً لاجتهاده وتفوقه الباهر في <span class="text-indigo-900 font-black">${examTitle}</span>
           </p>
           <div class="flex items-center justify-center gap-6 mt-2 text-xs sm:text-sm">
-            <div>الدرجة: <span class="font-black text-indigo-950 font-en text-base">${score} / ${max}</span></div>
+            <div>الدرجة: <span class="font-black text-indigo-950 font-en text-base">${scoreText} / ${max}</span></div>
             <div>النسبة: <span class="font-black text-emerald-700 font-en text-base">${perc}%</span></div>
             <div>التقدير: <span class="font-black text-amber-800 text-base">${app.ar}</span></div>
           </div>
@@ -2061,7 +2125,7 @@ function generateSingleCertificateHTML(st, lang, pKey) {
             In recognition of outstanding scholastic performance and dedication in the <span class="text-blue-900 font-black">${examTitle}</span>
           </p>
           <div class="flex items-center justify-center gap-6 mt-2 text-xs sm:text-sm">
-            <div>Score: <span class="font-black text-indigo-950 text-base">${score} / ${max}</span></div>
+            <div>Score: <span class="font-black text-indigo-950 text-base">${scoreText} / ${max}</span></div>
             <div>Percentage: <span class="font-black text-emerald-700 text-base">${perc}%</span></div>
             <div>Standing: <span class="font-black text-blue-900 text-base">${app.en}</span></div>
           </div>
@@ -2215,7 +2279,7 @@ function handleSaveStudent(e) {
         phone: phone,
         gender: gender,
         notes: notes,
-        termsScores: { t1_m1: 20, t1_m2: 20, t1_exam: 30, t1_total: 98, t2_m1: 20, t2_m2: 20, t2_exam: 30, t2_total: 98, annual_total: 98 },
+        termsScores: {},
         attendanceRecords: {}
       });
       saveStudents();
@@ -2600,11 +2664,16 @@ function exportClassCSV() {
   let csv = "\uFEFFم,كود الطالب,اسم الطالب عربي,Student Name English,الصف,القسم,ت1 شهر 1,ت1 شهر 2,ت1 منتصف العام,مجموع ت1,ت2 شهر 1,ت2 شهر 2,ت2 آخر العام,مجموع ت2,المجموع السنوي,التقدير\n";
   filtered.forEach((st, idx) => {
     const sc = st.termsScores || {};
-    const t1Tot = (parseFloat(sc.t1_m1)||0) + (parseFloat(sc.t1_m2)||0) + (parseFloat(sc.t1_exam)||0) + 28;
-    const t2Tot = (parseFloat(sc.t2_m1)||0) + (parseFloat(sc.t2_m2)||0) + (parseFloat(sc.t2_exam)||0) + 28;
-    const ann = Math.round((t1Tot + t2Tot)/2);
-    const app = getAppreciation(ann);
-    csv += `"${idx+1}","${st.id}","${st.nameAr}","${st.nameEn}","Grade ${st.grade}","${st.track === 'arabic' ? 'عربي' : 'لغات'}","${sc.t1_m1||''}","${sc.t1_m2||''}","${sc.t1_exam||''}","${Math.round(t1Tot)}","${sc.t2_m1||''}","${sc.t2_m2||''}","${sc.t2_exam||''}","${Math.round(t2Tot)}","${ann}","${app.ar}"\n`;
+    const csvMark = v => { const n = parseFloat(v); return (isFinite(n) && n > 0) ? n : null; };
+    const t1Vals = [csvMark(sc.t1_m1), csvMark(sc.t1_m2), csvMark(sc.t1_exam)];
+    const t2Vals = [csvMark(sc.t2_m1), csvMark(sc.t2_m2), csvMark(sc.t2_exam)];
+    const t1Tot = t1Vals.filter(v => v !== null).length ? t1Vals.reduce((a, v) => a + (v || 0), 0) : null;
+    const t2Tot = t2Vals.filter(v => v !== null).length ? t2Vals.reduce((a, v) => a + (v || 0), 0) : null;
+    const t1PctCsv = t1Tot !== null ? (t1Tot / 70) * 100 : null;
+    const t2PctCsv = t2Tot !== null ? (t2Tot / 70) * 100 : null;
+    const ann = (t1PctCsv !== null && t2PctCsv !== null) ? Math.round((t1PctCsv + t2PctCsv) / 2) : null;
+    const app = ann !== null ? getAppreciation(ann) : { ar: 'لم يُرصد' };
+    csv += `"${idx+1}","${st.id}","${st.nameAr}","${st.nameEn}","Grade ${st.grade}","${st.track === 'arabic' ? 'عربي' : 'لغات'}","${sc.t1_m1||''}","${sc.t1_m2||''}","${sc.t1_exam||''}","${t1Tot === null ? '' : Math.round(t1Tot)}","${sc.t2_m1||''}","${sc.t2_m2||''}","${sc.t2_exam||''}","${t2Tot === null ? '' : Math.round(t2Tot)}","${ann === null ? '' : ann}","${app.ar}"\n`;
   });
 
   const a = document.createElement("a");
