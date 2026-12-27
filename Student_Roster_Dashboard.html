@@ -2528,7 +2528,7 @@
           <span class="text-2xl p-2.5 bg-yellow-500/20 text-yellow-300 rounded-2xl border border-yellow-500/30">🏆</span>
           <div>
             <h3 class="text-lg font-black text-white">تحديد ترتيبات المراكز (بناءً على نقص عدد الدرجات)</h3>
-            <p class="text-xs text-slate-400">حدد الحد الأقصى لنقصان الدرجات المسموح به لكل مركز من المركز الأول حتى المركز العاشر</p>
+            <p class="text-xs text-slate-400">قاعدة واحدة لكل الاختبارات: من غير أي درجة ناقصة = الأول، وكل درجتين ناقصة مركز تحت، والفراغات بتتقفل</p>
           </div>
         </div>
         <button onclick="closeModal('modal-configure-ranks')" class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition">
@@ -2540,23 +2540,23 @@
       <div class="p-4 bg-amber-950/30 border-b border-amber-900/40 flex items-start gap-3 text-xs text-amber-200">
         <span class="text-lg">💡</span>
         <div class="leading-relaxed">
-          <span class="font-bold text-amber-300">مبدأ الترتيب بنقصان الدرجات:</span>
-          يتم احتساب عدد الدرجات التي أنقصها الطالب من الدرجة النهائية العظمى (النهاية العظمى - مجموع درجات الطالب). الطالب الذي ينقص في حدود الدرجات المحددة للمركز يستحق هذا المركز. 
-          <span class="block mt-1 text-slate-300">مثال: إذا حددت للمركز الأول حتى نقص <b>2 درجة</b>، فإن أي طالب يحصل على المجموع الكامل أو ينقص حتى درجتين ينال المركز الأول 🥇.</span>
+          <span class="font-bold text-amber-300">قاعدة المركز الموحّدة (قرار ٢٧ ديسمبر ٢٠٢٦):</span>
+          المركز بيتحسب من عدد الدرجات الناقصة من النهاية العظمى، جوه نفس الصف ونفس القسم. من غير أي درجة ناقصة = المركز الأول، لحد درجتين ناقصة = الثاني، لحد أربع درجات = الثالث، وكل درجتين ناقصة مركز تحت.
+          <span class="block mt-1 text-slate-300">والفراغات بتتقفل: لو مفيش حد في مركز، اللي بعده بياخده، فالمراكز بتطلع ورا بعض من غير ما تنط من التالت للسابع. الدين مش داخل المجموع، ونص الدرجة بتتقرب لفوق قبل الترتيب، واللي لسه مش مرصود كامل ما بياخدش مركز. نفس القاعدة على كل الاختبارات، القديمة واللي جاية، فالجدول والشهادة بيقولوا نفس المركز.</span>
         </div>
       </div>
 
       <!-- Scope & Filters -->
       <div class="px-5 py-3 bg-slate-950/60 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-2">
-          <label class="font-bold text-slate-300">طريقة الترتيب:</label>
-          <select id="ranks-calc-mode" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-amber-400">
+          <label class="font-bold text-slate-300">طريقة الترتيب (موحّدة ومقفولة):</label>
+          <select id="ranks-calc-mode" disabled class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-amber-400 opacity-70">
             <option value="brackets">شرائح نقصان الدرجات المباشرة (الافتراضي 🎯)</option>
             <option value="conditional_rank">الترتيب التنازلي التنافسي (بشرط الحد الأقصى للنقص)</option>
           </select>
         </div>
         <div class="flex items-center gap-2">
-          <input type="checkbox" id="ranks-require-full-rec" checked class="w-4 h-4 rounded text-amber-500 focus:ring-0 bg-slate-800 border-slate-700 cursor-pointer">
+          <input type="checkbox" id="ranks-require-full-rec" checked disabled class="w-4 h-4 rounded text-amber-500 focus:ring-0 bg-slate-800 border-slate-700 cursor-not-allowed opacity-70">
           <label for="ranks-require-full-rec" class="text-slate-300 cursor-pointer font-bold" title="يمنع منح المراكز للطلاب الذين رُصدت لهم مواد جزئية فقط">
             اشتراط اكتمال رصد جميع المواد لدخول الترتيب
           </label>
@@ -8510,7 +8510,7 @@
               </span>
               <div>
                 <div class="text-sm font-black text-white">${item.label}</div>
-                <div class="text-[11px] text-slate-400">يُمنح للطالب إذا كان عدد درجاته المفقودة:</div>
+                <div class="text-[11px] text-slate-400">ثابت بقاعدة موحّدة — يُمنح إذا كان عدد درجاته المفقودة:</div>
               </div>
             </div>
             <div class="flex items-center gap-2">
@@ -8518,11 +8518,12 @@
               <input 
                 type="number" 
                 id="rank-max-lost-${r}" 
-                value="${item.maxLost}" 
+                value="${(r - 1) * 2}" 
                 min="0" 
                 max="300" 
                 step="0.5" 
-                class="w-24 text-center py-1.5 px-2 bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl text-amber-300 font-black text-sm transition outline-none"
+                disabled
+                class="w-24 text-center py-1.5 px-2 bg-slate-900 border border-slate-700 rounded-xl text-amber-300 font-black text-sm outline-none opacity-80"
               >
               <span class="text-xs font-bold text-slate-300">درجة أو أقل</span>
             </div>
@@ -8598,106 +8599,66 @@
     // Appreciation-only pupils (owner decision): no academic certificate, so they are not part of any rank group.
     const APPRECIATION_ONLY_IDS = ['SK-G5-AR-004', 'SK-G6-AR-005', 'SK-G2-AR-6446'];
 
-    // Place of a pupil by percentage inside the same grade and the same section (track). Dense numbering: 1,1,2.
-    function getGroupPercentPlace(st, periodKey) {
+    // ===== Place rule, one for every exam (owner decision 2026-12-27) =====
+    // The place comes from the marks a pupil is missing from the full total, inside the same grade and section:
+    // no marks missing = الأول, up to 2 missing = الثاني, up to 4 = الثالث, and every 2 marks one place down.
+    // A band with nobody in it is closed up, so places run consecutively (no jump from الثالث to السابع).
+    // Religion stays outside the total, half marks are rounded up before ranking, and a pupil whose marks are not
+    // all recorded yet takes no place. The same rule runs for every period, old and new, so the certificate,
+    // the grades table, the rank export and the parent report always read the same place.
+    const PLACE_LOST_STEP = 2;
+
+    function getPlaceGroupMembers(st) {
       const members = ALL_STUDENTS.filter(s => s.grade === st.grade && s.track === st.track
-        && s.enrollmentStatus !== 'interrupted' && s.enrollmentStatus !== 'suspended'
+        && s.enrollmentStatus !== 'interrupted' && s.enrollmentStatus !== 'suspended' && s.enrollmentStatus !== 'withdrawn'
+        && s.status !== 'withdrawn'
         && !APPRECIATION_ONLY_IDS.includes(s.id));
-      const rows = members.map(s => ({ id: s.id, tot: getStudentPeriodTotal(s, periodKey) }));
-      const complete = rows.length > 0 && rows.every(r => r.tot.totalAcademicSubjects > 0
-        && r.tot.recordedCount >= r.tot.totalAcademicSubjects && r.tot.totalMax > 0);
-      const me = rows.find(r => r.id === st.id);
-      if (!complete || !me) return { complete: false, place: 0, groupSize: rows.length };
-      // exact comparison of fractions (no float noise): score / max
-      const frac = r => r.tot.totalScore / r.tot.totalMax;
-      const eq = (a, b) => Math.abs(frac(a) - frac(b)) < 1e-9;
-      const distinct = [];
-      rows.slice().sort((a, b) => frac(b) - frac(a)).forEach(r => {
-        if (!distinct.length || !eq(distinct[distinct.length - 1], r)) distinct.push(r);
-      });
-      const place = distinct.findIndex(d => eq(d, me)) + 1;
-      return { complete: true, place: place, groupSize: rows.length };
+      if (!members.some(s => s.id === st.id)) members.push(st);
+      return members;
+    }
+
+    function getStudentPlaceMap(st, periodKey) {
+      const map = {};
+      if (!st) return map;
+      const rows = getPlaceGroupMembers(st).map(s => ({ id: s.id, tot: getStudentPeriodTotal(s, periodKey) }))
+        .filter(r => r.tot.totalAcademicSubjects > 0 && r.tot.totalMax > 0
+          && r.tot.recordedCount >= r.tot.totalAcademicSubjects && r.tot.totalScore > 0);
+      if (!rows.length) return map;
+      const bandOf = r => {
+        const lost = Math.max(0, Math.round((r.tot.totalMax - r.tot.totalScore) * 100) / 100);
+        return lost <= 0 ? 1 : Math.ceil(lost / PLACE_LOST_STEP) + 1;
+      };
+      const bands = Array.from(new Set(rows.map(bandOf))).sort((a, b) => a - b);
+      const placeOfBand = {};
+      bands.forEach((b, i) => { placeOfBand[b] = i + 1; });
+      rows.forEach(r => { map[r.id] = placeOfBand[bandOf(r)]; });
+      return map;
     }
 
     function calculateStudentClassRank(st, periodKey, plainText = false) {
       if (!st) return '';
       const config = getRanksConfig();
       const pTot = getStudentPeriodTotal(st, periodKey);
+      const isGirlRank = (st && st.gender === 'female');
 
       if (pTot.recordedCount === 0 || pTot.totalScore === 0) {
         if (plainText) return 'في انتظار رصد الدرجات ⏳';
         return '<span class="text-amber-400 text-xs font-bold">في انتظار رصد الدرجات</span>';
       }
 
-      const subjects = getGradeSubjectsConfig(st.grade, st.track);
-      const totalSubjects = pTot.totalAcademicSubjects || subjects.filter(s => !s.isReligion && !s.isNonTotal).length || subjects.length;
-
-      // If requireFullRecording is true and student has not completed all subjects
-      const isGirlRank = (st && st.gender === 'female');
-      const pronounRecorded = isGirlRank ? 'لها' : 'له';
-      if (config.requireFullRecording && pTot.recordedCount < totalSubjects) {
+      const totalSubjects = pTot.totalAcademicSubjects || 0;
+      if (totalSubjects > 0 && pTot.recordedCount < totalSubjects) {
+        const pronounRecorded = isGirlRank ? 'لها' : 'له';
         if (plainText) return `رصد غير مكتمل (${pTot.recordedCount}/${totalSubjects})`;
         return `<span class="text-slate-400 text-xs font-bold" title="رُصد ${pronounRecorded} ${pTot.recordedCount} من ${totalSubjects} مادة">رصد غير مكتمل (${pTot.recordedCount}/${totalSubjects})</span>`;
       }
 
-      // Oct-Nov (owner-approved 2026-11-13): real place by percentage inside the SAME grade and SAME section.
-      // Equal percentages share a place and the next percentage takes the next place (1,1,2). Shown only once every
-      // pupil of that group has all academic subjects recorded. Interrupted, suspended and appreciation-only pupils are
-      // not part of the group. Religion stays outside the total, displayed marks (halves rounded up) are used.
-      if (periodKey === 't1_octnov') {
-        const place = getGroupPercentPlace(st, periodKey);
-        if (!place.complete) {
-          const pend = 'الترتيب يظهر بعد اكتمال درجات الصف والقسم';
-          if (plainText) return pend;
-          return `<span class="text-slate-500 text-xs font-bold" style="font-size: 13px; color: #64748b; font-family: 'Cairo', Arial, sans-serif;">${pend}</span>`;
-        }
-        const rule = place.place >= 1 && place.place <= 10 ? config.ranks.find(r => r.rank === place.place) : null;
-        if (rule) {
-          if (plainText) return rule.label;
-          return `<span class="font-black text-amber-500" style="font-size: 19px; color: #b45309; letter-spacing: 0.3px; font-family: 'Cairo', Arial, sans-serif;">${rule.label}</span>`;
-        }
-        const passLabel2 = isGirlRank ? 'ناجحة' : 'ناجح';
-        if (pTot.percentage >= 50) {
-          if (plainText) return passLabel2;
-          return `<span class="text-emerald-600 font-bold" style="font-size: 17.5px; color: #059669; font-family: 'Cairo', Arial, sans-serif;">${passLabel2}</span>`;
-        }
-        if (plainText) return 'يحتاج متابعة';
-        return `<span class="text-rose-600 font-bold" style="font-size: 17.5px; color: #dc2626; font-family: 'Cairo', Arial, sans-serif;">يحتاج متابعة</span>`;
-      }
-
-      // Calculate lost marks: (totalMax - totalScore)
-      const lostMarks = Math.max(0, parseFloat((pTot.totalMax - pTot.totalScore).toFixed(2)));
-
-      if (config.mode === 'conditional_rank') {
-        // Competitive mode: sorted by least lost marks, filtered by threshold
-        const classmates = ALL_STUDENTS.filter(s => s.grade === st.grade);
-        const graded = classmates.map(s => {
-          const tot = getStudentPeriodTotal(s, periodKey);
-          const lost = Math.max(0, parseFloat((tot.totalMax - tot.totalScore).toFixed(2)));
-          return { student: s, tot, lost };
-        }).filter(item => {
-          if (item.tot.recordedCount === 0 || item.tot.totalScore === 0) return false;
-          if (config.requireFullRecording && item.tot.recordedCount < totalSubjects) return false;
-          return true;
-        }).sort((a, b) => a.lost - b.lost);
-
-        const posIndex = graded.findIndex(item => item.student.id === st.id) + 1;
-        if (posIndex >= 1 && posIndex <= 10) {
-          const rule = config.ranks.find(r => r.rank === posIndex);
-          if (rule && lostMarks <= rule.maxLost) {
-            if (plainText) return rule.label;
-            return `<span class="font-black text-amber-500" style="font-size: 19px; color: #b45309; letter-spacing: 0.3px; font-family: 'Cairo', Arial, sans-serif;">${rule.label}</span>`;
-          }
-        }
-      } else {
-        // Brackets mode (Direct threshold by lost marks)
-        for (let i = 0; i < config.ranks.length; i++) {
-          const r = config.ranks[i];
-          if (lostMarks <= r.maxLost) {
-            if (plainText) return r.label;
-            return `<span class="font-black text-amber-500" style="font-size: 19px; color: #b45309; letter-spacing: 0.3px; font-family: 'Cairo', Arial, sans-serif;">${r.label}</span>`;
-          }
-        }
+      const place = getStudentPlaceMap(st, periodKey)[st.id] || 0;
+      if (place >= 1 && place <= 10) {
+        const rule = (config.ranks || []).find(r => r.rank === place);
+        const label = rule ? rule.label : ('المركز ' + place);
+        if (plainText) return label;
+        return `<span class="font-black text-amber-500" style="font-size: 19px; color: #b45309; letter-spacing: 0.3px; font-family: 'Cairo', Arial, sans-serif;">${label}</span>`;
       }
 
       if (pTot.percentage >= 50) {
