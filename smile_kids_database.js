@@ -383,17 +383,15 @@
                   });
                 }
 
-                // دمج درجات الشهور والاختبارات
+                // درجات الشهور والاختبارات: نسخة السحابة هي المرجع، فأي درجة محذوفة هناك تُحذف هنا أيضاً
                 if (remoteSt.termsScores && typeof remoteSt.termsScores === 'object') {
-                  localSt.termsScores = localSt.termsScores || {};
-                  Object.keys(remoteSt.termsScores).forEach(k => {
-                    if (remoteTs >= localTs || (!localSt.termsScores[k] && remoteSt.termsScores[k])) {
-                      if (localSt.termsScores[k] !== remoteSt.termsScores[k]) {
-                        localSt.termsScores[k] = remoteSt.termsScores[k];
-                        hasChanges = true;
-                      }
-                    }
-                  });
+                  const localTs0 = localSt.termsScores || {};
+                  const remoteKeys = Object.keys(remoteSt.termsScores);
+                  const sameShape = (Object.keys(localTs0).length === remoteKeys.length) && remoteKeys.every(k => localTs0[k] === remoteSt.termsScores[k]);
+                  if (!sameShape) {
+                    localSt.termsScores = JSON.parse(JSON.stringify(remoteSt.termsScores));
+                    hasChanges = true;
+                  }
                 }
 
                 // دمج درجات المواد التفصيلية
