@@ -1123,7 +1123,7 @@
       if (!studentData.attendanceRecords) studentData.attendanceRecords = {};
       if (!studentData.attendanceNotes) studentData.attendanceNotes = {};
       if (!studentData.termsScores) {
-        studentData.termsScores = { t1_m1: 20, t1_m2: 20, t1_exam: 30, t1_total: 100, t2_m1: 20, t2_m2: 20, t2_exam: 30, t2_total: 100, annual_total: 100 };
+        studentData.termsScores = {};
       }
       this.getAllStudents().push(studentData);
       this.save();
